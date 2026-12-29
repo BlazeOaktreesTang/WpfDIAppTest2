@@ -4,6 +4,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfDIAppTest1"
+        xmlns:vm="clr-namespace:WpfDIAppTest1.ViewModels"
+        xmlns:view="clr-namespace:WpfDIAppTest1.Views"
         mc:Ignorable="d" WindowStartupLocation="CenterScreen"
         Title="MainWindow" Height="1100" Width="1900">
     <Window.Resources>
@@ -31,6 +33,21 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <view:HomeView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:VisualViewModel}">
+            <view:VisualView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TrendViewModel}">
+            <view:TrendView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AlarmLogViewModel}">
+            <view:AlarmLogView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <view:SettingsView/>
+        </DataTemplate>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -48,26 +65,37 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <RadioButton  Grid.Row="0" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Trend">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="📈" Name="tbImage"/>
-                    <TextBlock Text="Trend"/>
-                </StackPanel>
-            </RadioButton>
-            <RadioButton Grid.Row="1" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Home">
+
+            <RadioButton Grid.Row="0" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Home">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="🏠"/>
                     <TextBlock Text="Home"/>
                 </StackPanel>
             </RadioButton>
-            <RadioButton  Grid.Row="2" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="VisionInspection">
+
+            <RadioButton  Grid.Row="1" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Visual">
                 <StackPanel Orientation="Horizontal">
-                    <Image Source="/Visual.png" Height="{Binding ActualHeight,ElementName=tbImage}" Width="{Binding ActualWidth,ElementName=tbImage}"/>
-                    <TextBlock Text="机器视觉"/>
+                    <Image Source="/Visual.png" Height="{Binding ActualHeight,ElementName=tbImage}" Width="{Binding ActualWidth,ElementName=tbImage}" Visibility="Collapsed"/>
+                    <TextBlock Text="◉" FontSize="46" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="Visual" VerticalAlignment="Center"/>
                 </StackPanel>
             </RadioButton>
-            <RadioButton  Grid.Row="3" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="SystemSettings">
+            <RadioButton  Grid.Row="2" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Trend">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📈" Name="tbImage"/>
+                    <TextBlock Text="Trend"/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton  Grid.Row="3" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="AlarmLog">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🔔"/>
+                    <TextBlock Text="AlarmLog"/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton  Grid.Row="5" Style="{StaticResource NaviRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Settings">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="⚙️"/>
                     <TextBlock Text="Settings"/>
@@ -75,7 +103,7 @@
             </RadioButton>
         </Grid>
 
-        <ContentControl Grid.Column="1" Grid.Row="1"></ContentControl>
+        <ContentControl Grid.Column="1" Grid.Row="1" Content="{Binding CurrentViewModel}"></ContentControl>
             
         <TextBlock Text="{Binding StatusMessage}" Grid.ColumnSpan="3" Grid.Row="2"/>
     </Grid>

@@ -2,6 +2,7 @@
 using System.Data;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
+using WpfDIAppTest1.ViewModels;
 
 namespace WpfDIAppTest1
 {
@@ -16,6 +17,12 @@ namespace WpfDIAppTest1
             base.OnStartup(e);
             var services = new ServiceCollection();
             services.AddSingleton<MainWindow>();
+            services.AddSingleton<MainWindowViewModel>();
+            services.AddTransient<HomeViewModel>();
+            services.AddTransient<VisualViewModel>();
+            services.AddTransient<TrendViewModel>();
+            services.AddTransient<AlarmLogViewModel>();
+            services.AddTransient<SettingsViewModel>();
             ServiceProvider = services.BuildServiceProvider();
             var window = ServiceProvider.GetRequiredService<MainWindow>();
             window.Show();
