@@ -28,15 +28,8 @@ namespace WpfDIAppTest1
             services.AddTransient<SettingsViewModel>();
             services.AddTransient<CameraSettingView>();
             services.AddTransient<CameraSettingViewModel>();
-            services.AddSingleton<ICameraFactory, CameraFactory>();
-            services.AddSingleton<VisualViewModel>(sp =>
-            {
-                var factory = sp.GetRequiredService<ICameraFactory>();
-                var cam1 = factory.CreateCamera("camera1");
-                var cam2 = factory.CreateCamera("camera2");
-                return new VisualViewModel(cam1, cam2);
-            });
-            
+            services.AddSingleton<ICameraService, OpenCvCameraService>();
+            services.AddTransient<VisualViewModel>();
             ServiceProvider = services.BuildServiceProvider();
             var window = ServiceProvider.GetRequiredService<MainWindow>();
             window.Show();

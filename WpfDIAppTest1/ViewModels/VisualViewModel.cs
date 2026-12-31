@@ -15,11 +15,8 @@ namespace WpfDIAppTest1.ViewModels
         private readonly DispatcherTimer _clockTimer;
         public CameraSettingViewModel Camera1Settings { get; }
         public CameraSettingViewModel Camera2Settings { get; }
-        public VisualViewModel(ICameraService cam1Service, ICameraService cam2Service)
+        public VisualViewModel()
         {
-
-            Camera1Settings = new CameraSettingViewModel(cam1Service,"Camera1");
-            Camera2Settings = new CameraSettingViewModel(cam2Service, "Camera2");
             _clockTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(1)

@@ -19,6 +19,7 @@ namespace WpfDIAppTest1.ViewModels
         {
             _sp = sp;
             NavigateCommand = new RelayCommand<string>(Navigate);
+            Navigate("Visual");
         }
         //[RelayCommand]
         private void Navigate(string dest)

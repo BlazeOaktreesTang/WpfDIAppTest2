@@ -8,8 +8,8 @@ namespace WpfDIAppTest1.Models
 {
     public enum CameraTriggerMode
     {
-        Continuous, // 连续采集
-        Software,   // 软触发
-        Hardware    // 硬触发
+        Off,       // 连续采集
+        On,        // 触发采集
+        Software   // 软触发
     }
 }

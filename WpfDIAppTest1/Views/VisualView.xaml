@@ -111,66 +111,15 @@
 
         <!-- ========== 第3行 (Row 2)：左侧 相机1 参数设置 ========== -->
         <Border Grid.Row="2" Grid.Column="0">
-            <local:CameraSettingView DataContext="{Binding Camera1Settings}"/>
+            <local:CameraSettingView Tag="Camera1"/>
         </Border>
 
         <!-- 相机2 设置 -->
         <Border Grid.Row="2" Grid.Column="2">
-            <local:CameraSettingView DataContext="{Binding Camera2Settings}"/>
+            <local:CameraSettingView Tag="Camera2"/>
         </Border>
 
-        <!-- ========== 第4列：右侧控制栏（跨3行） ========== -->
-        <StackPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="4" 
-                    Width="140" Margin="0,0,8,8" VerticalAlignment="Top">
-            <Border BorderBrush="#FF555555" BorderThickness="1" 
-                    Background="#FF2D2D30" CornerRadius="4" Padding="8">
-                <StackPanel>
-                    <TextBlock Text="全局控制" Foreground="White" 
-                               FontSize="13" FontWeight="Bold" Margin="0,0,0,8"/>
-                    <Button Content="开始采集" Command="{Binding StartCommand}" 
-                            Background="#FF1976D2" Foreground="White" 
-                            Padding="8,6" Margin="0,0,0,6"/>
-                    <Button Content="停止采集" Command="{Binding StopCommand}" 
-                            Background="#FFD32F2F" Foreground="White" 
-                            Padding="8,6" Margin="0,0,0,6"/>
-                    <Button Content="软触发拍照" Command="{Binding TriggerCommand}" 
-                            Background="#FF388E3C" Foreground="White" 
-                            Padding="8,6" Margin="0,0,0,6"/>
-                    <Button Content="保存图片" Command="{Binding SaveImageCommand}" 
-                            Background="#FF555555" Foreground="White" 
-                            Padding="8,6"/>
-                </StackPanel>
-            </Border>
-        </StackPanel>
-
-        <!-- ========== 第5列：状态面板（跨3行） ========== -->
-        <StackPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="5" 
-                    Width="120" Margin="0,0,0,8" VerticalAlignment="Top">
-            <Border BorderBrush="#FF555555" BorderThickness="1" 
-                    Background="#FF2D2D30" CornerRadius="4" Padding="8">
-                <StackPanel>
-                    <TextBlock Text="状态" Foreground="White" 
-                               FontSize="13" FontWeight="Bold" Margin="0,0,0,8"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                        <Ellipse Width="10" Height="10" 
-                                 Fill="{Binding Cam1StatusBrush}" Margin="0,0,6,0"/>
-                        <TextBlock Text="Cam1" Foreground="#FFCCCCCC"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                        <Ellipse Width="10" Height="10" 
-                                 Fill="{Binding Cam2StatusBrush}" Margin="0,0,6,0"/>
-                        <TextBlock Text="Cam2" Foreground="#FFCCCCCC"/>
-                    </StackPanel>
-                    <TextBlock Foreground="#FFCCCCCC" FontSize="11" Margin="0,8,0,0">
-                        <Run Text="帧率: "/><Run Text="{Binding Fps, StringFormat=F1}"/>
-                    </TextBlock>
-                    <TextBlock Foreground="#FFCCCCCC" FontSize="11">
-                        <Run Text="帧号: "/><Run Text="{Binding FrameCount}"/>
-                    </TextBlock>
-                </StackPanel>
-            </Border>
-        </StackPanel>
-
+       
         <!-- ========== 第4行：底部信息栏 ========== -->
         <Border Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="6" 
                 BorderBrush="#FF555555" BorderThickness="1" 
