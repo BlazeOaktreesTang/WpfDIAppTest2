@@ -15,14 +15,12 @@
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageReference Include="System.Reactive" Version="7.0.0" />
+    <PackageReference Include="System.Reactive.Wpf" Version="7.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Visual.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Models\" />
   </ItemGroup>
 
 </Project>

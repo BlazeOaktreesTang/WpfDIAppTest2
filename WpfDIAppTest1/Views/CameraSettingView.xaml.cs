@@ -12,15 +12,16 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfDIAppTest1.ViewModels;
 
 namespace WpfDIAppTest1.Views
 {
     /// <summary>
     /// Interaction logic for CameraSetting.xaml
     /// </summary>
-    public partial class CameraSetting : UserControl
+    public partial class CameraSettingView : UserControl
     {
-        public CameraSetting()
+        public CameraSettingView()
         {
             InitializeComponent();
         }
